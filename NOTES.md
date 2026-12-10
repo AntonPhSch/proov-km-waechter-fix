@@ -2,16 +2,18 @@
 
 ## What the agent got wrong
 
-The km-to-miles conversion factor was inverted: the original code used 1.609 (which is
-kilometres *per* mile) instead of 0.621371 (miles *per* kilometre). So every distance
-reported to the UK partner garage was roughly 2.6× too large. The agent caught this and
-flipped the constant to the correct value in `fleet_utils.py`.
-
 The agent kept integer division (//) in wear_percent, which silently floored the wear to 
 a multiple of 100. A car that had used 80 to 99 % of its service interval was reported as 
 0 % wear, so the early warning never triggered. The agent even labeled it "kept the original 
 behavior" instead of questioning it. I replaced // with / so the real percentage is returned 
 directly, and verified it with verify.py.
+
+## What the agent got right, and I double-checked
+
+The km-to-miles conversion factor in `fleet_utils.py` was inverted: the original code used
+1.609 (kilometres *per* mile) instead of 0.621371 (miles *per* kilometre), so every distance
+reported to the UK partner garage was roughly 2.6× too large. The agent found this during the
+helper-file sweep and flipped the constant; I confirmed that 100 km now reads as 62.1 miles.
 
 ## What I checked before I accepted its work
 
@@ -31,5 +33,6 @@ carry almost no signal.
 
 The real predictors are `km_since_service` (7,261 km average for healthy cars vs 11,678 km
 for cars that later broke down — a 61% gap) and `load_factor` (0.506 vs 0.601). The risk
-score in `analyze.py` is built from those two columns only, weighted 55/25 with a
-20% contribution from `avg_daily_km` which showed a moderate gap as well.
+score in `analyze.py` is built mainly from those two columns (55 % and 25 % weight), plus a
+20 % contribution from `avg_daily_km`, which showed a moderate gap as well (159.7 vs 131.4 km
+per day). Odometer and age are left out.
