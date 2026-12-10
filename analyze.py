@@ -2,7 +2,7 @@
 # km_since_service (broken-down cars averaged 11,678 km since last service vs 7,261 for healthy
 # ones) and load_factor (0.60 vs 0.51). Total odometer and age are nearly identical between the
 # two groups, so they add little signal. The risk score is a 0-100 blend of normalised
-# km_since_service (70 % weight) and normalised load_factor (30 % weight).
+# km_since_service (55 % weight), load_factor (25 %) and avg_daily_km (20 %).
 
 import pandas as pd
 
