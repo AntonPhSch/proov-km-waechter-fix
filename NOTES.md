@@ -12,8 +12,8 @@ directly, and verified it with verify.py.
 
 The km-to-miles conversion factor in `fleet_utils.py` was inverted: the original code used
 1.609 (kilometres *per* mile) instead of 0.621371 (miles *per* kilometre), so every distance
-reported to the UK partner garage was roughly 2.6× too large. The agent found this during the
-helper-file sweep and flipped the constant; I confirmed that 100 km now reads as 62.1 miles.
+reported to the UK partner garage was roughly 2.6× too large. The agent caught this and
+flipped the constant; I confirmed that 100 km now reads as 62.1 miles.
 
 ## What I checked before I accepted its work
 
